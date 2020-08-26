@@ -1,3 +1,5 @@
 from django.db import models
 
-# Create your models here.
+class PrivacyPolicy(models.Model):
+    """A Model representing the privacy policy."""
+    policy = models.CharField(max_length=1000000000)

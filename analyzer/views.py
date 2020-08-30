@@ -3,6 +3,7 @@ from django.http import HttpResponseRedirect
 from django.shortcuts import reverse
 
 from .forms import SubmitForm
+from .analyzer import Analyzer
 
 def index(request):
     """The main page where the analysis takes place."""
@@ -12,10 +13,10 @@ def index(request):
         # POST data submitted; process data.
         form = SubmitForm(data=request.POST)
         if form.is_valid():
-            # Just print the data received for now...
-            print(form.cleaned_data['policy'])
             
             # TODO: ANALYZE THE POLICY AND GET RESULTS HERE
+            analyzer = Analyzer(form.cleaned_data['policy'])
+            analyzer.find_interesting_sections()
 
             # Redirect to results page.
             return HttpResponseRedirect(reverse('analyzer:result'))

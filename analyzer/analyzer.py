@@ -1,0 +1,89 @@
+import os
+
+class Analyzer():
+    """The analyzer that will be analyzing and parsing the policy."""
+
+    def __init__(self, policy):
+        """Initialization."""
+        self.policy = policy
+        self.keywords = ""
+        self.prepare_keywords()
+    
+    def prepare_keywords(self):
+        """Prepare the keywords for use."""
+        keywords = open("analyzer/keywords.txt", "r").read().split("\n")
+        self.keywords = keywords
+
+    def find_interesting_sections(self):
+        """Find the interesting sections based on the amount of keywords."""
+        # Split the policy up before checking.
+        pp_words = {}
+        for index, word in enumerate(self.policy.split(" ")):
+            if word == '':
+                pp_words[index] = '\n'
+                continue
+            else:
+                pp_words[index] = word
+                continue
+        
+        keyword_indices = {}
+        # Check for keywords in policy.
+        for index, word in pp_words.items():
+            if word.upper() in self.keywords:
+                # It's a keyword.
+                keyword_indices[index] = word.upper()
+            else:
+                continue
+        
+        # After finding keywords then find the interesting sections
+        # based on the concentration of keywords in the policy.
+        print(keyword_indices)  # Print the keyword indicies - TEMPORARY
+        last_index = list(keyword_indices.keys())[0]
+        index_margin_of_error = 75
+        interesting_sections = []
+        start_word_index = 0
+        end_word_index = 0
+        set_section_word = False
+        count_section = 0
+        section_size_limit = 20
+        last_section_extra_chars = 0
+        for i, index in enumerate(keyword_indices.keys()):
+            if i == 0:
+                continue
+            
+            # Make a section if section size limit is reached.
+            if count_section == section_size_limit:
+                end_word_index = last_index
+                # Find the sections by the indices of the first and last relevant section words.
+                section = self.policy[(start_word_index+(self.policy.find(" ", start_word_index) - start_word_index)+last_section_extra_chars)
+                    :end_word_index+(self.policy.find(" ", end_word_index) - end_word_index)]
+                # Add everything after the "relevant" section up to a period.
+                last_section_extra_chars = 0
+                for char in self.policy[end_word_index+(self.policy.find(" ", end_word_index) - end_word_index):]:
+                    last_section_extra_chars += 1
+                    if char == '.':
+                        # Found period.
+                        section += '.'
+                        break
+                    else:
+                        section += char
+                
+                # Append the final section to the array.
+                interesting_sections.append(section)
+
+                # Reset variables.
+                count_section = 0
+                set_section_word = False
+            
+            # Check if the keywords are close enough to form an "interesting" section.
+            if index - last_index <= index_margin_of_error:
+                count_section += 1
+                if set_section_word == False:
+                    start_word_index = last_index
+                    set_section_word = True
+            
+            last_index = index
+        
+        # FOR NOW, just print the found sections in the terminal.
+        for section in interesting_sections:
+            print(section + "\n")

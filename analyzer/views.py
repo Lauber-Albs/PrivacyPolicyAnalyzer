@@ -2,29 +2,47 @@ from django.shortcuts import render
 from django.http import HttpResponseRedirect
 from django.shortcuts import reverse
 
-from .forms import SubmitForm
+from .forms import SubmitForm, FeedbackForm
 from .analyzer import Analyzer
 
 def index(request):
     """The main page where the analysis takes place."""
     if request.method != 'POST':
-        form = SubmitForm()
+        submit_form = SubmitForm()
+        feedback_form = FeedbackForm()
     else:
         # POST data submitted; process data.
-        form = SubmitForm(data=request.POST)
-        if form.is_valid():
-            
-            # TODO: ANALYZE THE POLICY AND GET RESULTS HERE
-            analyzer = Analyzer(form.cleaned_data['policy'])
-            analyzer.find_interesting_sections()
+        if request.POST.get('submit_policy', False):
+            submit_form = SubmitForm(data=request.POST)
+            if submit_form.is_valid():
+                # Analyze and parse the policy and find interesting sections.
+                analyzer = Analyzer(submit_form.cleaned_data['policy'])
+                all_sections = analyzer.find_interesting_sections()
 
-            # Redirect to results page.
-            return HttpResponseRedirect(reverse('analyzer:result'))
+                if all_sections:
+                    # Render the results.
+                    context = {'all_sections': all_sections}
+                    return render(request, 'analyzer/result.html', context)
+                else:
+                    # Redirect to failed page.
+                    return HttpResponseRedirect(reverse('analyzer:result_failed'))
+        elif request.POST.get('submit_feedback', False):
+            feedback_form = FeedbackForm(data=request.POST)
+            if feedback_form.is_valid():
+                #feedback_form.save()
+                # TODO: SAVE THE FEEDBACK FORM AND MAKE A GUI FOR THE ADMINS TO SEE.
+
+                return HttpResponseRedirect(reverse('analyzer:index'))
     
-    context = {'form': form}
+    context = {'policy_form': submit_form, 'feedback_form': feedback_form}
     return render(request, 'analyzer/index.html', context)
 
 
 def result(request):
     """The result of the analysis."""
     return render(request, 'analyzer/result.html')
+
+
+def result_failed(request):
+    """The page when the analyzer failed to parse the Privacy Policy."""
+    return render(request, 'analyzer/result_failed.html')

@@ -1,6 +1,15 @@
 {% extends 'analyzer/base.html' %}
+{% load static %}
+
+{% block extra_head %}
+    <link rel="stylesheet" type="text/css" href="{% static 'stylefiles/css/results_style.css' %}">
+{% endblock extra_head %}
 
 {% block content %}
-    <h1>Result of analysis:</h1>
-    <h2>TODO</h2>
+    <div class="results">
+        <div id="results-circle" class="results-circle">
+            <h1>0</h1>
+            <h2>Instances</h2>
+        </div>
+    </div>
 {% endblock content %}

@@ -11,5 +11,11 @@
             <h1>0</h1>
             <h2>Instances</h2>
         </div>
+        <!-- EXAMPLE PRINTING ALL SECTIONS GIVEN BY THE BACKEND IN AN UNORDERED LIST -->
+        <ul>
+            {% for section in all_sections %}
+                <li>{{ section }}...<br><br><br></li>
+            {% endfor %}
+        </ul>
     </div>
 {% endblock content %}

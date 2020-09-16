@@ -1,5 +1,7 @@
 import os
 
+from .utils import splitWithIndices
+
 class Analyzer():
     """The analyzer that will be analyzing and parsing the policy."""
 
@@ -18,12 +20,13 @@ class Analyzer():
         """Find the interesting sections based on the amount of keywords."""
         # Split the policy up before checking.
         pp_words = {}
-        for index, word in enumerate(self.policy.split(" ")):
-            if word == '':
-                pp_words[index] = '\n'
+        for word_indices in list(splitWithIndices(self.policy)):
+            str_word = self.policy[word_indices[0]:word_indices[1]]
+            if str_word == '':
+                pp_words[word_indices[0]] = '\n'
                 continue
             else:
-                pp_words[index] = word
+                pp_words[word_indices[0]] = str_word
                 continue
         
         keyword_indices = {}
@@ -37,38 +40,43 @@ class Analyzer():
         
         # After finding keywords then find the interesting sections
         # based on the concentration of keywords in the policy.
-        # print(keyword_indices)  # Print the keyword indicies - TEMPORARY
+        print(keyword_indices)  # Print the keyword indicies - TEMPORARY
         if keyword_indices:
             last_index = list(keyword_indices.keys())[0]
-            index_margin_of_error = 15
+            index_margin_of_error = 80
             interesting_sections = []
             start_word_index = 0
             end_word_index = 0
             set_section_word = False
             is_first_iteration = True
             count_section = 0
-            section_size_limit = 20
+            section_size_limit = 3
             last_section_extra_chars = 0
+            last_period_index = 0
             for index in keyword_indices.keys():
                 if is_first_iteration:
                     is_first_iteration = False
                     continue
                 
                 # Make a section if section size limit is reached.
-                if count_section == section_size_limit:
+                if count_section >= section_size_limit:
                     end_word_index = last_index
 
-                    start_of_section = (start_word_index+(self.policy.find(" ", start_word_index) - start_word_index))
+                    start_of_section = start_word_index - (start_word_index - last_period_index)
                     
                     end_of_section = end_word_index + (self.policy.find(" ", end_word_index) - end_word_index)
                     # Find the sections by the indices of the first and last relevant section words.
                     section = self.policy[start_of_section:end_of_section+1]
                     # Add everything after the "relevant" section up to a period.
                     last_section_extra_chars = 0
-                    for char in self.policy[end_word_index+(self.policy.find(" ", end_word_index) - end_word_index):]:
+                    count = 0
+                    for i, char in enumerate(self.policy[end_word_index+(self.policy.find(" ", end_word_index) - end_word_index):]):
                         last_section_extra_chars += 1
+                        count += 1
                         if char == '.':
                             # Found period.
+                            last_period_index = (end_word_index+(self.policy.find(" ", end_word_index) - end_word_index)) + count
+
                             section += char
                             break
                         else:
@@ -87,6 +95,10 @@ class Analyzer():
                     if set_section_word == False:
                         start_word_index = last_index
                         set_section_word = True
+                
+                # Newlines can indicate sections - accelerate section.
+                if keyword_indices[index] == '\n' and count_section != 0:
+                    count_section += 1
                 
                 last_index = index
             

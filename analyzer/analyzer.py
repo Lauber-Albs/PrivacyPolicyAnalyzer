@@ -43,20 +43,30 @@ class Analyzer():
         print(keyword_indices)  # Print the keyword indicies - TEMPORARY
         if keyword_indices:
             last_word_splice_indices = list(keyword_indices.keys())[0]
-            index_margin_of_error = 80
+            index_margin_of_error = 15
             interesting_sections = []
             start_word_splice_indices = 0
             end_word_splice_indices = 0
             set_section_word = False
             is_first_iteration = True
             count_section = 0
-            section_size_limit = 5
+            section_size_limit = 8
             last_section_extra_chars = 0
             last_period_index = 0
             for word_splice_indices in keyword_indices.keys():
                 if is_first_iteration:
                     is_first_iteration = False
                     continue
+                
+                # Check if the keywords are close enough to form an "interesting" section.
+                kw_difference = word_splice_indices[0] - last_word_splice_indices[0]
+                if kw_difference <= index_margin_of_error:
+                    count_section += 1
+                    if set_section_word == False:
+                        start_word_splice_indices = last_word_splice_indices
+                        set_section_word = True
+                elif kw_difference > index_margin_of_error * 1.5: # The keywords are not close enough - minimize section size.
+                    count_section += 1
                 
                 # Make a section if section size limit is reached.
                 if count_section >= section_size_limit:
@@ -85,13 +95,6 @@ class Analyzer():
                     # Reset variables.
                     count_section = 0
                     set_section_word = False
-
-                # Check if the keywords are close enough to form an "interesting" section.
-                if word_splice_indices[0] - last_word_splice_indices[0] <= index_margin_of_error:
-                    count_section += 1
-                    if set_section_word == False:
-                        start_word_splice_indices = last_word_splice_indices
-                        set_section_word = True
                 
                 last_word_splice_indices = word_splice_indices
             

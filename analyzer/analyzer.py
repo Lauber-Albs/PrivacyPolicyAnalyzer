@@ -43,14 +43,14 @@ class Analyzer():
         print(keyword_indices)  # Print the keyword indicies - TEMPORARY
         if keyword_indices:
             last_word_splice_indices = list(keyword_indices.keys())[0]
-            index_margin_of_error = 15
+            index_margin_of_error = 20
             interesting_sections = []
             start_word_splice_indices = 0
             end_word_splice_indices = 0
             set_section_word = False
             is_first_iteration = True
             count_section = 0
-            section_size_limit = 8
+            section_size_limit = 10
             last_section_extra_chars = 0
             last_period_index = 0
             for word_splice_indices in keyword_indices.keys():
@@ -66,7 +66,7 @@ class Analyzer():
                         start_word_splice_indices = last_word_splice_indices
                         set_section_word = True
                 elif kw_difference > index_margin_of_error * 1.5: # The keywords are not close enough - minimize section size.
-                    count_section += 1
+                    count_section += 2
                 
                 # Make a section if section size limit is reached.
                 if count_section >= section_size_limit:

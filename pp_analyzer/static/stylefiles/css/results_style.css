@@ -22,3 +22,8 @@
     font-family: 'Open Sans', sans-serif;
     margin-top: 0em;
 }
+
+.section-container {
+    width: 85%;
+    margin-left: 140px;
+}

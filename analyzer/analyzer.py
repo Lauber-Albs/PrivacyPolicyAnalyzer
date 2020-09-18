@@ -40,7 +40,6 @@ class Analyzer():
         
         # After finding keywords then find the interesting sections
         # based on the concentration of keywords in the policy.
-        print(keyword_indices)  # Print the keyword indicies - TEMPORARY
         if keyword_indices:
             last_word_splice_indices = list(keyword_indices.keys())[0]
             index_margin_of_error = 20
@@ -65,8 +64,8 @@ class Analyzer():
                     if set_section_word == False:
                         start_word_splice_indices = last_word_splice_indices
                         set_section_word = True
-                elif kw_difference > index_margin_of_error * 1.5: # The keywords are not close enough - minimize section size.
-                    count_section += 2
+                else: # The keywords are not close enough - minimize section size.
+                    count_section += 1
                 
                 # Make a section if section size limit is reached.
                 if count_section >= section_size_limit:
@@ -97,10 +96,6 @@ class Analyzer():
                     set_section_word = False
                 
                 last_word_splice_indices = word_splice_indices
-            
-            # FOR NOW, just print the found sections in the terminal.
-            for section in interesting_sections:
-                print(section + "\nNEW:\n")
             
             return interesting_sections
         else:

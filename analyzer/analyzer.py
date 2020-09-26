@@ -42,21 +42,32 @@ class Analyzer():
         # based on the concentration of keywords in the policy.
         if keyword_indices:
             last_word_splice_indices = list(keyword_indices.keys())[0]
-            index_margin_of_error = 20
+            if len(self.policy) > 150000:
+                index_margin_of_error = 25
+            elif len(self.policy) > 70000:
+                index_margin_of_error = 35
+            elif len(self.policy) > 30000:
+                index_margin_of_error = 40
+            elif len(self.policy) > 10000:
+                index_margin_of_error = 50
+            else:
+                index_margin_of_error = 55
+            failure_count = 0
             interesting_sections = []
             start_word_splice_indices = 0
             end_word_splice_indices = 0
             set_section_word = False
             is_first_iteration = True
+            discard_section = False
             count_section = 0
-            section_size_limit = 10
+            section_size_limit = 8
             last_section_extra_chars = 0
             last_period_index = 0
             for word_splice_indices in keyword_indices.keys():
                 if is_first_iteration:
                     is_first_iteration = False
                     continue
-                
+
                 # Check if the keywords are close enough to form an "interesting" section.
                 kw_difference = word_splice_indices[0] - last_word_splice_indices[0]
                 if kw_difference <= index_margin_of_error:
@@ -64,8 +75,12 @@ class Analyzer():
                     if set_section_word == False:
                         start_word_splice_indices = last_word_splice_indices
                         set_section_word = True
-                else: # The keywords are not close enough - minimize section size.
-                    count_section += 1
+                elif kw_difference > index_margin_of_error and set_section_word == True: # The keywords are not close enough.
+                    failure_count += 1
+
+                if failure_count >= section_size_limit:
+                    # Discard section - Not "interesting" enough.
+                    discard_section = True
                 
                 # Make a section if section size limit is reached.
                 if count_section >= section_size_limit:
@@ -89,10 +104,13 @@ class Analyzer():
                             section += char
                     
                     # Append the final section to the array.
-                    interesting_sections.append(section)
+                    if not discard_section:
+                        interesting_sections.append(section)
 
                     # Reset variables.
                     count_section = 0
+                    failure_count = 0
+                    discard_section = False
                     set_section_word = False
                 
                 last_word_splice_indices = word_splice_indices

@@ -1,6 +1,8 @@
 import os
+from math import ceil
 
 from .utils import splitWithIndices
+
 
 class Analyzer():
     """The analyzer that will be analyzing and parsing the policy."""
@@ -9,15 +11,46 @@ class Analyzer():
         """Initialization."""
         self.policy = policy
         self.keywords = []
+        self.interesting_sections = {}
+        self.section_importance_rates = [35, 25]
         self.prepare_keywords()
     
+
     def prepare_keywords(self):
         """Prepare the keywords for use."""
         keywords = open("analyzer/keywords.txt", "r").read().split("\n")
         self.keywords = keywords
 
+
+    def organize_sections(self):
+        """
+            Organize the interesting sections after finding them.
+            Will return nothing if no sections have been created yet.
+            :return: critical_sections, worrying_sections, other_sections
+        """
+        if self.interesting_sections:
+            critical_sections = []
+            worrying_sections = []
+            other_sections = []
+            for importance, section in self.interesting_sections.items():
+                new_importance = ceil(importance / (len(section) / 2000))
+                importance = importance if new_importance < importance else new_importance
+                if importance > self.section_importance_rates[0]:
+                    critical_sections.append(section)
+                elif importance > self.section_importance_rates[1]:
+                    worrying_sections.append(section)
+                else:
+                    other_sections.append(section)
+            
+            return critical_sections, worrying_sections, other_sections
+        else:
+            return {}
+    
     def find_interesting_sections(self):
-        """Find the interesting sections based on the amount of keywords."""
+        """
+            Find the interesting sections based on the amount of keywords 
+            and how close they are together.
+        """
         # Split the policy up before checking.
         pp_words = {}
         for word_indices in list(splitWithIndices(self.policy)):
@@ -43,17 +76,17 @@ class Analyzer():
         if keyword_indices:
             last_word_splice_indices = list(keyword_indices.keys())[0]
             if len(self.policy) > 150000:
-                index_margin_of_error = 25
+                index_margin_of_error = 30
             elif len(self.policy) > 70000:
                 index_margin_of_error = 35
             elif len(self.policy) > 30000:
-                index_margin_of_error = 40
+                index_margin_of_error = 45
             elif len(self.policy) > 10000:
                 index_margin_of_error = 50
             else:
                 index_margin_of_error = 55
             failure_count = 0
-            interesting_sections = []
+            interesting_sections = {}
             start_word_splice_indices = 0
             end_word_splice_indices = 0
             set_section_word = False
@@ -63,7 +96,9 @@ class Analyzer():
             section_size_limit = 8
             last_section_extra_chars = 0
             last_period_index = 0
+            kw_counter = 0
             for word_splice_indices in keyword_indices.keys():
+                kw_counter += 1
                 if is_first_iteration:
                     is_first_iteration = False
                     continue
@@ -104,17 +139,16 @@ class Analyzer():
                             section += char
                     
                     # Append the final section to the array.
-                    if not discard_section:
-                        interesting_sections.append(section)
+                    if not discard_section and len(section) >= 150:
+                        interesting_sections[kw_counter] = section
 
                     # Reset variables.
                     count_section = 0
                     failure_count = 0
+                    kw_counter = 0
                     discard_section = False
                     set_section_word = False
                 
                 last_word_splice_indices = word_splice_indices
-            
-            return interesting_sections
-        else:
-            return []
+
+            self.interesting_sections = interesting_sections

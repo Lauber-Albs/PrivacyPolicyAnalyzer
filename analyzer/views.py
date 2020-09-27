@@ -17,11 +17,14 @@ def index(request):
             if submit_form.is_valid():
                 # Analyze and parse the policy and find interesting sections.
                 analyzer = Analyzer(submit_form.cleaned_data['policy'])
-                all_sections = analyzer.find_interesting_sections()
+                analyzer.find_interesting_sections()
+                critical_sections, worrying_sections, other_sections = analyzer.organize_sections()
 
-                if all_sections:
+                if critical_sections or worrying_sections or other_sections:
                     # Render the results.
-                    context = {'all_sections': all_sections}
+                    context = {'critical_sections': critical_sections,
+                        'worrying_sections': worrying_sections,
+                        'other_sections': other_sections}
                     return render(request, 'analyzer/result.html', context)
                 else:
                     # Redirect to failed page.

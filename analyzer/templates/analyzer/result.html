@@ -14,9 +14,32 @@
     </div>
     <!-- EXAMPLE PRINTING ALL SECTIONS GIVEN BY THE BACKEND IN AN UNORDERED LIST -->
     <div class="section-container">
-            {% for section in all_sections %}
-                <p>{{ section | linebreaks }}</p>
-                <p>--------------------------------</p>
-            {% endfor %}
+            <div class="critical-sections">
+                <h2>CRITICAL:</h2>
+                {% for cs in critical_sections %}
+                    <p>{{ cs | linebreaks }}</p>
+                    <p>----------------------------------------</p>
+                {% empty %}
+                    <p>No critical sections were detected!</p>
+                {% endfor %}
+            </div>
+            <div class="worrying-sections">
+                <h2>WORRYING:</h2>
+                {% for ws in worrying_sections %}
+                    <p>{{ ws | linebreaks }}</p>
+                    <p>----------------------------------------</p>
+                {% empty %}
+                    <p>No worrying sections were detected!</p>
+                {% endfor %}
+            </div>
+            <div class="other-sections">
+                <h2>OTHER:</h2>
+                {% for os in other_sections %}
+                    <p>{{ os | linebreaks }}</p>
+                    <p>----------------------------------------</p>
+                {% empty %}
+                    <p>No other sections were detected!</p>
+                {% endfor %}
+            </div>
     </div>
 {% endblock content %}

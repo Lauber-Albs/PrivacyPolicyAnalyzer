@@ -7,10 +7,9 @@
 
 {% block content %}
     <div class="header">
-        
     </div>
     <div class="form">
-        <h2>Insert a privacy policy in the text field below</h2>
+        <h2>Insert Privacy Policy in the text field below</h2>
         <form action="{% url 'analyzer:index' %}" method='POST' id="privacy-form">
             {% csrf_token %}
             {{ policy_form }}
@@ -18,24 +17,21 @@
             <input type="submit" name="submit_policy" value="Submit" class="privacy-submit">
         </form>
     </div>
+    <img class="arrow bounce" src="{% static 'images/arrow-img.png' %}" alt="">
 
     <div id="about">
-        <h1 class="about-header">The Privacy-Policy Analyser</h1>
+        <h1 class="about-header">About the Analyser</h1>
         <div class="text-container">
-            <p class="text1">Imagine if you didn't have to read all of that
-                ridiculous time-consuming text in a Privacy-Policy,
-                Imagine if you could just skip right to the important parts
-                and know right away if you can trust what you're complying to.
-                Well... We made that possible and all you have to do is to copy the
-                privacy-policy and paste it into the Analyser at our front page.
-                It's simple... sooo what are you waiting for...</p>
+            <p class="text1">Imagine if you didn't have to read all of that time-consuming text in a Privacy-Policy, Imagine if you could just skip right to the important parts
+                and know right away if you can trust what you're complying to. </br></br>
+                Well... We made that possible and all you have to do is to copy the whole privacy-policy and paste it into the Analyzer at our front page. </p>
         </div>
     </div>
     <div id="how">
-        
     </div>
     <div id="feedback">
         <div class="form">
+            <h2>Feedback:</h2>
             <form action="{% url 'analyzer:index' %}" method="POST" class="privacy-form">
                 {% csrf_token %}
                 {{ feedback_form.as_p }}
@@ -43,6 +39,8 @@
                 <input type="submit" name="submit_feedback" value="Submit" class="privacy-submit">
             </form>
         </div> 
+    </div>
+    <div class="contact">
     </div>
     <div class="footer">
 

@@ -2,6 +2,7 @@ from django.shortcuts import render
 from django.http import HttpResponseRedirect
 from django.shortcuts import reverse
 
+from .models import Feedback
 from .forms import SubmitForm, FeedbackForm
 from .analyzer import Analyzer
 
@@ -19,7 +20,7 @@ def index(request):
                 analyzer = Analyzer(submit_form.cleaned_data['policy'])
                 analyzer.find_interesting_sections()
                 critical_sections, worrying_sections, other_sections = analyzer.organize_sections()
-
+                
                 if critical_sections or worrying_sections or other_sections:
                     # Render the results.
                     context = {'critical_sections': critical_sections,
@@ -40,6 +41,12 @@ def index(request):
     context = {'policy_form': submit_form, 'feedback_form': feedback_form}
     return render(request, 'analyzer/index.html', context)
 
+
+def display_feedback(request):
+    """Display all feedback from users."""
+    all_feedback = Feedback.objects.all().order_by('')
+
+    return render(request, 'analyzer/display_feedback.html')
 
 def result(request):
     """The result of the analysis."""

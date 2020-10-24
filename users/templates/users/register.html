@@ -1,0 +1,28 @@
+{% extends "analyzer/base.html" %}
+{% load static %}
+{% load bootstrap4 %}
+
+{% block extra_head %}
+  <link rel="stylesheet" type="text/css" href="{% static 'stylefiles/css/login_style.css' %}">
+{% endblock extra_head %}
+
+{% block header %}
+  <h2>Register an account.</h2>
+{% endblock header %}
+
+{% block content %}
+
+  <form method="post" action="{% url 'users:register' %}"
+      class="form">
+    {% csrf_token %}
+    {% bootstrap_form form %}
+    
+    {% buttons %}
+      <button name="submit" class="btn btn-primary">Register</button>
+    {% endbuttons %}
+    
+    <input type="hidden" name="next" value="{% url 'analyzer:index' %}" />
+  
+  </form>
+
+{% endblock content %}

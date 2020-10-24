@@ -20,4 +20,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     # The analyzer.
     path('', include(('analyzer.urls', 'analyzer'), namespace='analyzer'), name='analyzer'),
+    # Users.
+    path('users/', include(('users.urls', 'users'), namespace='users'), name='users'),
 ]

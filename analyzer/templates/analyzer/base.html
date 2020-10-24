@@ -1,4 +1,5 @@
 {% load static %}
+{% load bootstrap4 %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -10,9 +11,12 @@
 
     <link rel="stylesheet" href="{% static 'stylefiles/css/base_style.css' %}">
     <link rel="stylesheet" href="https://use.typekit.net/yet5oua.css">
+    
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}  
 
     <script src="{% static 'stylefiles/javascript/jquery-3.5.1.min.js' %}"></script>
-
+    
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@800&display=swap" rel="stylesheet">
 
     {% block extra_head %}
@@ -28,8 +32,13 @@
         </ul>
     </div>
     
-    {% block content %}
-    {% endblock content %}
+    <div id="header-page">
+        {% block header %}{% endblock header %}
+    </div>
+
+    <div id="content-page">
+        {% block content %}{% endblock content %}
+    </div>
 </body>
 
 <!-- MAIN JAVASCRIPT FILE -->

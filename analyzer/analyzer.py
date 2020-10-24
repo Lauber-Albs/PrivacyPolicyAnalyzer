@@ -12,7 +12,7 @@ class Analyzer():
         self.policy = policy
         self.keywords = []
         self.interesting_sections = {}
-        self.section_importance_rates = [35, 25]
+        self.section_importance_rates = [30, 25]
         self.prepare_keywords()
     
 
@@ -44,7 +44,7 @@ class Analyzer():
             
             return critical_sections, worrying_sections, other_sections
         else:
-            return {}
+            return {}, {}, {}
     
     def find_interesting_sections(self):
         """
@@ -80,11 +80,11 @@ class Analyzer():
             elif len(self.policy) > 70000:
                 index_margin_of_error = 35
             elif len(self.policy) > 30000:
-                index_margin_of_error = 45
+                index_margin_of_error = 40
             elif len(self.policy) > 10000:
-                index_margin_of_error = 50
+                index_margin_of_error = 45
             else:
-                index_margin_of_error = 55
+                index_margin_of_error = 50
             failure_count = 0
             interesting_sections = {}
             start_word_splice_indices = 0

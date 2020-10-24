@@ -41,9 +41,10 @@ INSTALLED_APPS = [
 
     # Our apps
     'analyzer',
+    'users',
     
-    # third-party apps.
-    'bootstrap3',
+    # Third-party apps.
+    'bootstrap4',
 ]
 
 MIDDLEWARE = [
@@ -120,6 +121,10 @@ USE_L10N = True
 
 USE_TZ = True
 
+# My settings
+
+# User substitution.
+AUTH_USER_MODEL = 'users.User'
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/3.1/howto/static-files/

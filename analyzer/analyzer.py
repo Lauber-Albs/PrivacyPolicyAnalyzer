@@ -42,7 +42,7 @@ class Analyzer():
                 else:
                     other_sections[section[30:]] = section
             
-            print("CRIT: " + critical_sections + " WORRY: " + worrying_sections + " OTHER: " + other_sections)
+            print("CRIT: " + str(critical_sections) + " WORRY: " + str(worrying_sections) + " OTHER: " + str(other_sections))
             return critical_sections, worrying_sections, other_sections
         else:
             return {}, {}, {}

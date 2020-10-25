@@ -14,23 +14,22 @@
             <h2>Instances</h2>
         </div>
     </div>
-    <!-- EXAMPLE PRINTING ALL SECTIONS GIVEN BY THE BACKEND IN AN UNORDERED LIST -->
     <div class="section-container">
             <div class="critical-sections">
                 <h2>CRITICAL:</h2>
-                {% for cs in critical_sections %}
-                <ul>
-                    <li class="critical-item">
-                        <p>{{ cs | linebreaks }}</p>
-                    </li>
-                </ul>
+                {% for cs in critical_sections.values %}
+                    <ul>
+                        <li class="critical-item">
+                            <p>{{ cs | linebreaks }}</p>
+                        </li>
+                    </ul>
                 {% empty %}
                     <p>No critical sections were detected!</p>
                 {% endfor %}
             </div>
             <div class="worrying-sections" >
                 <h2 style="color: blue;">WORRYING:</h2>
-                {% for ws in worrying_sections %}
+                {% for ws in worrying_sections.values %}
                     <ul>
                         <li class="worrying-item">
                             <p>{{ ws | linebreaks }}</p>
@@ -43,7 +42,7 @@
             <div class="other-sections">
                 <h2>OTHER:</h2>
                 <button data-toggle="collapse" data-target="other-item-ul" class="collapse-button"><img class="collapse-button" src="{% static 'images/arrow.svg' %}" alt=""></button>
-                {% for os in other_sections %}
+                {% for os in other_sections.values %}
                 <ul id="other-item-ul">
                     <li class="other-item">
                         <p>{{ os | linebreaks }}</p>

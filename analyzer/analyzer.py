@@ -36,11 +36,11 @@ class Analyzer():
                 new_importance = ceil(importance / (len(section) / 2000))
                 importance = importance if new_importance < importance else new_importance
                 if importance > self.section_importance_rates[0]:
-                    critical_sections[section[30:]] = section
+                    critical_sections[section[:40]] = section
                 elif importance > self.section_importance_rates[1]:
-                    worrying_sections[section[30:]] = section
+                    worrying_sections[section[:40]] = section
                 else:
-                    other_sections[section[30:]] = section
+                    other_sections[section[:40]] = section
             
             print("CRIT: " + str(critical_sections) + " WORRY: " + str(worrying_sections) + " OTHER: " + str(other_sections))
             return critical_sections, worrying_sections, other_sections

@@ -15,7 +15,9 @@ A single command for the lazy:
 `$ python3 -m venv pp_env && pp_env\Scripts\activate && python3 -m pip install -r requirements.txt && python3 manage.py makemigrations && python3 manage.py migrate && python3 manage.py runserver 8000`
 
 Windows:
+
 `python -m venv pp_env && pp_env\Scripts\activate && python -m pip install -r requirements.txt && python manage.py makemigrations && python manage.py migrate && python manage.py runserver 8000`
+
 ---
 
 You first create a virtual environment:
@@ -45,5 +47,7 @@ And your server SHOULD be running! :)
 ## Authors
 
 [LauritsLL](https://github.com/LauritsLL)
+
 [VamBird](https://github.com/VamBird)
+
 [JohnBowie420](https://github.com/JohnBowie420)

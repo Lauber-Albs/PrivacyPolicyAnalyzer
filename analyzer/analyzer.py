@@ -29,19 +29,20 @@ class Analyzer():
             :return: critical_sections, worrying_sections, other_sections
         """
         if self.interesting_sections:
-            critical_sections = []
-            worrying_sections = []
-            other_sections = []
+            critical_sections = {}
+            worrying_sections = {}
+            other_sections = {}
             for importance, section in self.interesting_sections.items():
                 new_importance = ceil(importance / (len(section) / 2000))
                 importance = importance if new_importance < importance else new_importance
                 if importance > self.section_importance_rates[0]:
-                    critical_sections.append(section)
+                    critical_sections[section[30:]] = section
                 elif importance > self.section_importance_rates[1]:
-                    worrying_sections.append(section)
+                    worrying_sections[section[30:]] = section
                 else:
-                    other_sections.append(section)
+                    other_sections[section[30:]] = section
             
+            print("CRIT: " + critical_sections + " WORRY: " + worrying_sections + " OTHER: " + other_sections)
             return critical_sections, worrying_sections, other_sections
         else:
             return {}, {}, {}

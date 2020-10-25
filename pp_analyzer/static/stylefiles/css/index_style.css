@@ -9,6 +9,14 @@
   height: auto;
 }
 
+#content-page {
+  margin: 0;
+}
+
+#header-page {
+  margin: 0
+}
+
 .bounce {
   -moz-animation: bounce 2s infinite;
   -webkit-animation: bounce 2s infinite;

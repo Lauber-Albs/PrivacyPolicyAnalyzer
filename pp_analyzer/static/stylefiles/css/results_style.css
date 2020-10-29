@@ -1,12 +1,18 @@
+body {
+    
+}
+
 .results-circle {
+            
     border: transparent 1px solid;
     border-radius: 50%;
     box-shadow: 0px 0px 30px black;
     background: rgb(255, 255, 255);
     width: 15em;
     height: 15em;
-    margin-left: 20%;
-    margin-top: 5%;
+    position: relative;
+    left: 75%;
+    top: 5%;
     text-align: center;
 }
 
@@ -23,42 +29,138 @@
     margin-top: 0em;
 }
 
+.results-circle h2 {
+    font-size: 2em;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    margin-top: 0em;
+}
+
 .section-container {
-    width: 50%;
+    width: 90%;
     user-select: text !important;
     -moz-user-select: text;
-    -webkit-user-select: text; !important
-    margin-left: 140px;
+    -webkit-user-select: text;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    position: relative;
+    left: 10%;
+    list-style: none;
+    padding: 3%;
+    text-align: center;
+    
 }
 
 .critical-sections h2 {
-    color: red;
+    color: black !important;
+    text-decoration: underline;
+    font-weight: 800;
+    margin-bottom: 2%;
+    text-align: left;
+    margin-top: 3%;
+}
+.item {
+    padding: 0%; 
+    transition: all ease-in 0.2s;
+    width: 96%;
+    margin-top: 4%;
+    text-align: left;
+    
 }
 
-.worrying-sections h2 {
-    color: orange;
-}
-
-.other-sections h2 {
-    color: blue;
-}
 
 .other-item {
-    padding: 0.5%; 
-    border: 3px black solid;
-    border-radius: 5px;
+    border: 3px grey solid;
+    border-radius: 25px;
+    box-shadow: 0px 0px 25px -7px rgb(107, 107, 107);
 }
 
 .worrying-item {
-    padding: 0.5%; 
-    border: 3px black solid;
-    border-radius: 5px;
+    border: 3px orange solid;
+    border-radius: 25px;
+    box-shadow: 0px 0px 25px -7px rgba(233, 164, 15, 0.75);
+    background: rgb(255, 214, 139);
 }
 
 .critical-item {
-    padding: 0.5%; 
-    border: 3px black solid;
-    border-radius: 5px;
-    
+    border: 3px red solid;
+    border-radius: 25px;
+    box-shadow: 0px 0px 25px -7px red;    
 }
+
+.critical-item:hover {
+    box-shadow: 0px 0px 40px -7px red;    
+
+}
+
+.critical-sections {
+    padding: 2%;
+    margin-top: 5%;
+    background: rgba(128, 128, 128, 0.158);
+    border: 2px transparent solid;
+    border-radius: 25px;
+}
+
+
+ul {
+    width: 100%;
+    list-style: none;
+}
+
+.item:hover {
+    transform: scale(1.03);
+}
+.other-item:hover {
+    box-shadow: 0px 0px 40px -7px rgb(107, 107, 107);
+}
+
+.worrying-item:hover {
+    box-shadow: 0px 0px 30px -7px rgba(233, 164, 15, 0.75);
+
+}
+
+.collapse-button {
+    width: 100%;
+    height: 5%;
+    border: solid 3px rgba(247, 247, 247, 0);
+    border-radius: 25px;
+    background: transparent;
+    margin: 0;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance:  none !important;
+    font-size: 1em !important;
+    display: inline;
+    text-align: left;
+}
+
+.collapse-indicator {
+    height: 25px;
+    width: auto;
+    float: right;
+    margin: 0;
+    transition: all ease-in 0.5s;
+    transform: rotateX(180deg);
+}
+
+.collapse-header {
+    float: left;
+    text-align: left;
+    margin: 0;
+    transition: all ease-in 0.5s;
+}
+
+.collapsed .collapse-indicator {
+    transform: rotateX(0deg);
+
+}
+
+button {
+    border-radius: 20px;
+    padding: 20px;
+  }
+  
+button:focus {
+    outline-style: none;
+    box-shadow: none;
+    border-color: transparent;
+}
+

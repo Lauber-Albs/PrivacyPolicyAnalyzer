@@ -26,3 +26,6 @@ function redirect(navlink) {
             break;
     }
 }
+
+
+  document.getElementsByClassName("collapse-indicator").style.transform = "rotateX(90deg)";

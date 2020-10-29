@@ -3,189 +3,78 @@
 
 {% block extra_head %}
     <link rel="stylesheet" type="text/css" href="{% static 'stylefiles/css/results_style.css' %}">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
 {% endblock extra_head %}
 
 {% block content %}
-    <div class="results">
+    <div class="results>
         <div id="results-circle" class="results-circle">
             <h1>0</h1>
             <h2>Instances</h2>
         </div>
     </div>
-    <div class="section-container">
+    <div class="section-container"  >
             <div class="critical-sections">
-                <h2>CRITICAL:</h2>
+                <h2>Critical</h2>
                 {% for cs in critical_sections.values %}
                     <ul>
-                        <li class="critical-item">
-                            <p>{{ cs | linebreaks }}</p>
+                        <li class="critical-item item">
+                            <button  type="button" data-toggle="collapse" data-target="#critical-item{{ forloop.counter }}" class="collapse-button" >
+                                <p class="collapse-header">Hsfjdsfjndfsnj</p>
+                                <img src="{% static 'images/arrow.svg' %}" alt="" class="collapse-indicator" id="collapse-indicator">
+                            </button>
+                            <div class="collapse" id="critical-item{{ forloop.counter }}">
+                                <p>{{ cs | linebreaks }}</p>
+                            </div>
                         </li>
                     </ul>
                 {% empty %}
                     <p>No critical sections were detected!</p>
                 {% endfor %}
-            </div>
-            <div class="worrying-sections" >
-                <h2 style="color: blue;">WORRYING:</h2>
+
+                <h2 style="color: blue;">Worrying</h2>
                 {% for ws in worrying_sections.values %}
                     <ul>
-                        <li class="worrying-item">
-                            <p>{{ ws | linebreaks }}</p>
+                        <li class="worrying-item item">
+                            <button  type="button" data-toggle="collapse" data-target="#worrying-item{{ forloop.counter }}" class="collapse-button" >
+                                <p class="collapse-header">Hsfjdsfjndfsnj</p>
+                                <img src="{% static 'images/arrow.svg' %}" alt="" class="collapse-indicator" id="collapse-indicator">
+                            </button>
+                            <div class="collapse" id="worrying-item{{ forloop.counter }}">
+                                <p class="item-text">{{ ws | linebreaks }}</p>
+                            </div>
                         </li>
                     </ul>
                 {% empty %}
                     <p>No worrying sections were detected!</p>
                 {% endfor %}
-            </div>
-            <div class="other-sections">
-                <h2>OTHER:</h2>
-                <button data-toggle="collapse" data-target="other-item-ul" class="collapse-button"><img class="collapse-button" src="{% static 'images/arrow.svg' %}" alt=""></button>
-                {% for os in other_sections.values %}
-                <ul id="other-item-ul">
-                    <li class="other-item">
-                        <p>{{ os | linebreaks }}</p>
+
+                <h2>Other</h2>
+                <ul>
+                {% for os in other_sections %}
+                    <li class="other-item item">
+                        <button  type="button" data-toggle="collapse" data-target="#other-item{{ forloop.counter }}" class="collapse-button" >
+                            <p class="collapse-header">Hsfjdsfjndfsnj</p>
+                            <img src="{% static 'images/arrow.svg' %}" alt="" class="collapse-indicator" id="collapse-indicator">
+                        </button>
+                        <div class="collapse" id="other-item{{ forloop.counter }}">
+                            <p>{{ os | linebreaks }}</p>
+                        </div>  
                     </li>
                 </ul>
-                {% empty %}
-                    <p>No other sections were detected!</p>
-                {% endfor %}
-            </div>
+            {% empty %}
+                <p>No other sections were detected!</p>
+            {% endfor %}
+    </div>
     </div>
 
     <style>
-        .results-circle {
-    border: transparent 1px solid;
-    border-radius: 50%;
-    box-shadow: 0px 0px 30px black;
-    background: rgb(255, 255, 255);
-    width: 15em;
-    height: 15em;
-    margin-left: 20%;
-    margin-top: 5%;
-    text-align: center;
-}
-
-.results-circle h1 {
-    font-size: 4em;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    margin-top: 0.6em;
-    margin-bottom: 0;
-}
-
-.results-circle h2 {
-    font-size: 2em;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    margin-top: 0em;
-}
-
-.section-container {
-    width: 75%;
-    user-select: text !important;
-    -moz-user-select: text;
-    -webkit-user-select: text;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    position: relative;
-    left: 15%;
-}
-
-.critical-sections h2 {
-    color: red;
-}
-
-.worrying-sections h2 {
-    color: orange;
-}
-
-.other-sections h2 {
-    color: blue;
-}
-
-.critical-sections {
-    padding: 1%;
-    border: 3px blue solid;
-    border-radius: 25px;
-    box-shadow: 0px 0px 25px -7px blue;
-    margin-top: 5%;
-
-}
-
-.worrying-sections {
-    border: 3px rgba(170, 120, 13, 0.75) solid;
-    border-radius: 25px;
-    box-shadow: 0px 0px 25px -7px rgba(233, 164, 15, 0.75);
-    margin-top: 5%;
-    padding: 2%;
-}
-
-.other-sections {
-    border: 3px blue solid;
-    border-radius: 25px;
-    box-shadow: 0px 0px 25px -7px blue;
-    margin-top: 5%;
-
-}
-
-ul {
-    width: 100%;
-    list-style: none;
-}
-
-.other-item {
-    padding: 0.5%; 
-    border: 3px grey solid;
-    border-radius: 25px;
-    box-shadow: 0px 0px 25px -7px grey;
-    width: 90%;
-    margin-top: 5%;
-}
-
-.worrying-item {
-    padding: 0.5%; 
-    border: 3px rgba(233, 164, 15, 0.75) solid;
-    border-radius: 25px;
-    box-shadow: 0px 0px 25px -7px rgba(233, 164, 15, 0.75);
-    width: 90%;
-    margin-top: 5%;
-
-}
-
-.critical-item {
-    padding: 0.5%; 
-    border: 3px red solid;
-    border-radius: 25px;
-    box-shadow: 0px 0px 25px -7px red;
-    width: 90%;
-    margin-top: 5%;
-    
-}
-.collapse-button {
-    float: right;
-    margin: 1fr;
-    width: auto;
-    height: auto;
-}
-.collapse-button {
-    width: auto;
-    height: 2.5rem;
-}
+         
     </style>
 
     <script>
-        var coll = document.getElementsByClassName("collap1sible");
-        var i;
+        function rotate() {
+            document.getElementsByClassName("collapse-indicator").style.transform = "rotateX(0deg)"; 
 
-        for (i = 0; i < coll.length; i++) {
-        coll[i].addEventListener("click", function() {
-            this.classList.toggle("active");
-            var content = this.nextElementSibling;
-            if (content.style.maxHeight){
-            content.style.maxHeight = null;
-            } else {
-            content.style.maxHeight = content.scrollHeight + "px";
-            } 
-        });
         }
     </script>
 {% endblock content %}

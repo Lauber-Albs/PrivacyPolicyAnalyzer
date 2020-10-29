@@ -40,7 +40,7 @@ class Analyzer():
                 elif importance > self.section_importance_rates[1]:
                     worrying_sections[section[:40] + "..."] = section
                 else:
-                    other_sections[section[:40]] = section
+                    other_sections[section[:40] + "..."] = section
             
             return critical_sections, worrying_sections, other_sections
         else:

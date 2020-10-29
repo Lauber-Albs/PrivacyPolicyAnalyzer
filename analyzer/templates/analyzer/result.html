@@ -6,7 +6,7 @@
 {% endblock extra_head %}
 
 {% block content %}
-    <div class="results>
+    <div class="results">
         <div id="results-circle" class="results-circle">
             <h1>0</h1>
             <h2>Instances</h2>
@@ -49,21 +49,21 @@
                 {% endfor %}
 
                 <h2>Other</h2>
-                <ul>
-                {% for os in other_sections %}
-                    <li class="other-item item">
-                        <button  type="button" data-toggle="collapse" data-target="#other-item{{ forloop.counter }}" class="collapse-button" >
-                            <p class="collapse-header">Hsfjdsfjndfsnj</p>
-                            <img src="{% static 'images/arrow.svg' %}" alt="" class="collapse-indicator" id="collapse-indicator">
-                        </button>
-                        <div class="collapse" id="other-item{{ forloop.counter }}">
-                            <p>{{ os | linebreaks }}</p>
-                        </div>  
-                    </li>
-                </ul>
-            {% empty %}
-                <p>No other sections were detected!</p>
-            {% endfor %}
+                {% for os in other_sections.values %}
+                    <ul>
+                        <li class="other-item item">
+                            <button  type="button" data-toggle="collapse" data-target="#other-item{{ forloop.counter }}" class="collapse-button" >
+                                <p class="collapse-header">Hsfjdsfjndfsnj</p>
+                                <img src="{% static 'images/arrow.svg' %}" alt="" class="collapse-indicator" id="collapse-indicator">
+                            </button>
+                            <div class="collapse" id="other-item{{ forloop.counter }}">
+                                <p>{{ os | linebreaks }}</p>
+                            </div>  
+                        </li>
+                    </ul>
+                {% empty %}
+                    <p>No other sections were detected!</p>
+                {% endfor %}
     </div>
     </div>
 

@@ -36,13 +36,12 @@ class Analyzer():
                 new_importance = ceil(importance / (len(section) / 2000))
                 importance = importance if new_importance < importance else new_importance
                 if importance > self.section_importance_rates[0]:
-                    critical_sections[section[:40]] = section
+                    critical_sections[section[:40] + "..."] = section
                 elif importance > self.section_importance_rates[1]:
-                    worrying_sections[section[:40]] = section
+                    worrying_sections[section[:40] + "..."] = section
                 else:
                     other_sections[section[:40]] = section
             
-            print("CRIT: " + str(critical_sections) + " WORRY: " + str(worrying_sections) + " OTHER: " + str(other_sections))
             return critical_sections, worrying_sections, other_sections
         else:
             return {}, {}, {}
@@ -62,15 +61,13 @@ class Analyzer():
             else:
                 pp_words[word_indices] = str_word
                 continue
-        
+
         keyword_indices = {}
         # Check for keywords in policy.
         for word_splice_indices, word in pp_words.items():
             if word.upper() in self.keywords:
                 # It's a keyword.
                 keyword_indices[word_splice_indices] = word.upper()
-            else:
-                continue
         
         # After finding keywords then find the interesting sections
         # based on the concentration of keywords in the policy.
@@ -120,7 +117,7 @@ class Analyzer():
                 
                 # Make a section if section size limit is reached.
                 if count_section >= section_size_limit:
-                    end_word_splice_indices = last_word_splice_indices
+                    end_word_splice_indices = word_splice_indices
 
                     start_of_section = last_period_index
                     end_of_section = end_word_splice_indices[1]
@@ -139,7 +136,7 @@ class Analyzer():
                         else:
                             section += char
                     
-                    # Append the final section to the array.
+                    # Append the final section to the dictionary.
                     if not discard_section and len(section) >= 150:
                         interesting_sections[kw_counter] = section
 

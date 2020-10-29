@@ -9,4 +9,6 @@ urlpatterns = [
     path('result/', views.result, name="result"),
     # Failed analyzing page.
     path('result/failed/', views.result_failed, name="result_failed"),
+    # Feedback page (ONLY FOR ADMINS)
+    path('feedback/submitted/', views.display_feedback, name="display_feedback"),
 ]

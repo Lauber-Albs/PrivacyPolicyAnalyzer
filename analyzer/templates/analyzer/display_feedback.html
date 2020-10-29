@@ -1,4 +1,9 @@
 {% extends 'analyzer/base.html' %}
+{% load static %}
+
+{% block extra_head %}
+    <link rel="stylesheet" type="text/css" href="{% static 'stylefiles/css/display_feedback_style.css' %}">
+{% endblock extra_head %}
 
 {% block content %}
     

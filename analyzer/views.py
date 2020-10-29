@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from django.http import HttpResponseRedirect
 from django.shortcuts import reverse
+from django.contrib.admin.views.decorators import user_passes_test, staff_member_required
 
 from .models import Feedback
 from .forms import SubmitForm, FeedbackForm
@@ -42,9 +43,10 @@ def index(request):
     return render(request, 'analyzer/index.html', context)
 
 
+@staff_member_required
 def display_feedback(request):
     """Display all feedback from users."""
-    all_feedback = Feedback.objects.all().order_by('')
+    all_feedback = Feedback.objects.all().order_by('date_submitted')
 
     return render(request, 'analyzer/display_feedback.html')
 

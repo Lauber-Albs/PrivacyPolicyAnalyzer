@@ -26,7 +26,9 @@ def index(request):
                     # Render the results.
                     context = {'critical_sections': critical_sections,
                         'worrying_sections': worrying_sections,
-                        'other_sections': other_sections}
+                        'other_sections': other_sections,
+                        'len_sections': len(critical_sections) + len(worrying_sections) + len(other_sections)}
+                    
                     return render(request, 'analyzer/result.html', context)
                 else:
                     # Redirect to failed page.

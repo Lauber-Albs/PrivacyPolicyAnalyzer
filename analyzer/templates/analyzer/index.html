@@ -6,15 +6,16 @@
 {% endblock extra_head %}
 
 {% block content %}
-    <div class="form">
-        <h2>Insert Privacy Policy in the text field below</h2>
-        <form action="{% url 'analyzer:index' %}" method='POST' id="privacy-form">
-            {% csrf_token %}
-            {{ policy_form }}
-            <br>
-            <input type="submit" name="submit_policy" value="Submit" class="privacy-submit">
-        </form>
-    </div>
+        <div class="form" id="form">
+            <h2>Insert Privacy Policy in the text field below</h2>
+            <form action="{% url 'analyzer:index' %}" method='POST' id="privacy-form">
+                {% csrf_token %}
+                {{ policy_form }}
+                <br>
+                <input type="submit" name="submit_policy" value="Submit" class="privacy-submit">
+            </form>
+        </div>
+
     <img class="arrow bounce" src="{% static 'images/arrow-img.png' %}" alt="">
 
     <div id="about">
@@ -43,6 +44,23 @@
     <div class="footer">
 
     </div>
+    <style>
+        .form {
+            background: #45a896;
+            border-radius: 5px;
+            border: solid 3px #29262B;
+            margin: 20% 0% 50% 0%;
+            position: relative;
+        }
+
+        #privacy-form textarea {
+            border-radius: 0px;
+            border: solid #1b1a1b 3px;
+            outline: solid 5px gray;
+            box-shadow: 0px 0px 10px 0px rgb(48, 48, 48);
+
+        }
+    </style>
     <script>
         
     </script>

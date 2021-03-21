@@ -1,7 +1,7 @@
 /* BASE STYLE FOR base.html */
 /* Pallette: https://coolors.co/d6d4a0-d16014-2d93ad-291f1e-353531 */
 
-html, body, div, span, applet, object, iframe,
+/*html, body, div, span, applet, object, iframe,
 h1, h2, h3, h4, h5, h6, p, blockquote, pre,
 a, abbr, acronym, address, big, cite, code,
 del, dfn, em, img, ins, kbd, q, s, samp,
@@ -20,40 +20,18 @@ time, mark, audio, video {
 	font-size: 100%;
 	font: inherit;
 	vertical-align: baseline;
-}
-/* HTML5 display-role reset for older browsers */
-article, aside, details, figcaption, figure, 
-footer, header, hgroup, menu, nav, section {
-	display: block;
-}
-body {
-	line-height: 1;
-}
-ol, ul {
-	list-style: none;
-}
-blockquote, q {
-	quotes: none;
-}
-blockquote:before, blockquote:after,
-q:before, q:after {
-	content: '';
-	content: none;
-}
-table {
-	border-collapse: collapse;
-	border-spacing: 0;
-}
+}*/
+
 
 body {
     overflow-x: hidden;
     max-width: 100%;
-    max-height: 100%;
-    background: #fbfbfd;
+    max-height: 100%;   
     user-select: none;
     padding: 0px;
     margin: 0px;
     scroll-behavior: smooth;
+    padding: 50% 10% 10% 10%;
 }
 
 body::-webkit-scrollbar {
@@ -70,62 +48,50 @@ body::-webkit-scrollbar-thumb {
     border-radius: 25px;
 }
 
-#side-bar-menu-indica {
-    background: #588f74;
-    transform: scale(1.1, 1.1);
-    border-right: solid 3px #588f74;
-    border-radius: 0px 50px 50px 0px;
-    width: 92%;
-    height: 3.5em;
-    position: absolute;
-    top: 1%;
-    left: 0;
-    box-shadow: 0px 0px 10px black;
-    z-index: -1;
-}
-
 #side-bar {
-    position: fixed;
     left: 0%;
     top: 0%;
-    background: #80CFA9;
+    background: #29262B;
     height: 100%;
-    padding: 0.5%;
-    margin: 0%;
-    border-right: 2px solid #588f74;
-    box-shadow: 10px 0px 50px#80CFA9;
-}
-
-#side-bar-menu {
+    width: 6%;
     list-style: none;
-    margin: 0%;
     padding: 0%;
-    text-align: center;
     z-index: 3;
     text-decoration: none;
-    color: black;
+    display: block;
+   
 }
 
-.side-bar-menu-items1, .side-bar-menu-items2, .side-bar-menu-items3 {
-    margin-top: 0em;
-    margin-left: 0%;
+.side-bar-menu-items-wrap {
     width: 100%;
-    padding: 0.5em;
-    transition: all ease-in 0.2s;
-    border-right: solid 3px #588f7400;
-    border-radius: 0px 50px 50px 0px;
+    box-sizing: border-box;
+    background: #517770;
+    margin-bottom: 5%;
+}
+
+.side-bar-menu-item {
+    position: relative;
+    background: #57a798;
+    text-align: center;
+    width: 90%;
+    padding: 0.7em;
+    margin: 0 0 0% 10%;
+    color: black;
     font-family: astoria-sans,sans-serif;
     font-weight: 700;
     font-style: normal;
     text-decoration: none;
+    transition: all 0.1s ease-in;
+    display: block;
+    border: #36bba2 solid 2px;
 }
 
-.side-bar-menu-items1:hover, .side-bar-menu-items2:hover, .side-bar-menu-items3:hover {
-    cursor: pointer;
-    background: #588f74;
-    transform: scale(1.1, 1.1);
-    border-right: solid 3px #588f74;
-    border-radius: 0px 50px 50px 0px;
+.side-bar-menu-item:hover {
+    left: 5%;
+}
+
+.side-bar-menu-item:active {
+    left: -10%;
 }
 
 .side-bar-icons {

@@ -36,22 +36,16 @@
 }
 
 .form {
-  background-color: #fbfbfd;
   font-family: sophisto-sc, sans-serif;
   align-self: center;
   text-align: center;
-  margin-top: 20%;
-  border: solid rgb(76, 103, 228) 2px;
+  border: solid rgb(27, 46, 133) 2px;
   border-radius: 50px;
   width: 50%;
   padding: 5%;
   box-shadow: 0px 0px 10px 0px rgb(105, 105, 105);
-  position: relative;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
   height: 25%;
-  z-index: 0;
+  z-index: 2;
 }
 
 .privacy-input {
@@ -90,12 +84,6 @@
     border-radius:   5px;
 }
 
-.privacy-input:focus  {
-    box-shadow:  0px 0px 15px 0px rgb(76, 103, 228);
-}
-.privacy-input:hover  {
-    box-shadow:  0px 0px 15px 0px rgb(76, 103, 228);
-}
 
 .privacy-submit {
     outline: none;
@@ -110,12 +98,6 @@
     margin-top: 2%;
     font-size: larger;
     font-weight: bolder;
-}
-
-.privacy-submit:hover  {
-    background: rgb(76, 103, 228);
-    cursor: pointer;
-    color: #fbfbfd;
 }
 
 /* ABOUT */

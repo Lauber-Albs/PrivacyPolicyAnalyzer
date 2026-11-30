@@ -1,6 +1,6 @@
 # Privacy Analyzer
 
-This project is currently in active development.
+This project is currently abandoned. Do not use.
 
 ## Goal
 
